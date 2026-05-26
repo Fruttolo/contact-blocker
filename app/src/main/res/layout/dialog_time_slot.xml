@@ -3,34 +3,46 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="8dp">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Orario inizio (blocco sospeso dalle...)"
+        android:text="Dalle"
+        android:textSize="14sp"
+        android:textColor="?attr/colorPrimary"
         android:textStyle="bold"
-        android:layout_marginBottom="4dp"/>
+        android:layout_marginStart="8dp"
+        android:layout_marginBottom="4dp" />
 
     <TimePicker
         android:id="@+id/tp_start"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:timePickerMode="spinner"/>
+        android:timePickerMode="spinner" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/card_stroke"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Orario fine (...alle)"
+        android:text="Alle"
+        android:textSize="14sp"
+        android:textColor="?attr/colorPrimary"
         android:textStyle="bold"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="4dp"/>
+        android:layout_marginStart="8dp"
+        android:layout_marginBottom="4dp" />
 
     <TimePicker
         android:id="@+id/tp_end"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:timePickerMode="spinner"/>
+        android:timePickerMode="spinner" />
 </LinearLayout>

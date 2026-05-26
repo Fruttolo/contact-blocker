@@ -1,3 +1,10 @@
 <resources>
-    <style name="Theme.ContactBlocker" parent="Theme.MaterialComponents.DayNight.NoActionBar" />
+    <style name="Theme.ContactBlocker" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/color_primary</item>
+        <item name="colorPrimaryVariant">@color/color_primary_variant</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/color_secondary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:statusBarColor">@color/color_primary_variant</item>
+    </style>
 </resources>
