@@ -36,6 +36,11 @@ class CallBlockerService : CallScreeningService() {
             return
         }
 
+        if (callDetails.callDirection == Call.Details.DIRECTION_OUTGOING) {
+            respondToCall(callDetails, CallResponse.Builder().build())
+            return
+        }
+
         val phoneNumber = callDetails.handle?.schemeSpecificPart ?: return
 
         if (!isContact(phoneNumber)) {
