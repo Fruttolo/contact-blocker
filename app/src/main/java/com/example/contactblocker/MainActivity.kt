@@ -18,6 +18,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.contactblocker.data.AppDatabase
 import com.google.android.material.appbar.MaterialToolbar
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
@@ -61,7 +65,7 @@ class MainActivity : AppCompatActivity() {
 
         val database = AppDatabase.getDatabase(this)
         database.blockedCallDao().getAllBlockedCalls().observe(this) { calls ->
-            adapter.submitList(calls)
+            adapter.submitList(groupCallsByDay(calls))
         }
 
         checkAndRequestPermissions()
@@ -168,5 +172,36 @@ class MainActivity : AppCompatActivity() {
                 finish()
             }
         }
+    }
+
+    private fun groupCallsByDay(calls: List<com.example.contactblocker.data.BlockedCall>): List<BlockedCallListItem> {
+        val result = mutableListOf<BlockedCallListItem>()
+        val dateFormat = SimpleDateFormat("dd MMMM yyyy", Locale.getDefault())
+        val today = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val yesterday = today - 86_400_000L
+
+        var lastKey = ""
+        for (call in calls) {
+            val dayStart = Calendar.getInstance().apply {
+                timeInMillis = call.timestamp
+                set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
+                set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+            }.timeInMillis
+            val key = dayStart.toString()
+            if (key != lastKey) {
+                val label = when (dayStart) {
+                    today -> "Oggi"
+                    yesterday -> "Ieri"
+                    else -> dateFormat.format(Date(call.timestamp))
+                }
+                result.add(BlockedCallListItem.DateHeader(label))
+                lastKey = key
+            }
+            result.add(BlockedCallListItem.CallItem(call))
+        }
+        return result
     }
 }

@@ -17,27 +17,54 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class BlockedCallsAdapter : ListAdapter<BlockedCall, BlockedCallsAdapter.ViewHolder>(DiffCallback()) {
+class BlockedCallsAdapter : ListAdapter<BlockedCallListItem, RecyclerView.ViewHolder>(DiffCallback()) {
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_blocked_call, parent, false)
-        return ViewHolder(view)
+    companion object {
+        private const val VIEW_TYPE_HEADER = 0
+        private const val VIEW_TYPE_CALL = 1
     }
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bind(getItem(position))
+    override fun getItemViewType(position: Int): Int = when (getItem(position)) {
+        is BlockedCallListItem.DateHeader -> VIEW_TYPE_HEADER
+        is BlockedCallListItem.CallItem -> VIEW_TYPE_CALL
     }
 
-    class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        val inflater = LayoutInflater.from(parent.context)
+        return when (viewType) {
+            VIEW_TYPE_HEADER -> HeaderViewHolder(
+                inflater.inflate(R.layout.item_date_header, parent, false)
+            )
+            else -> CallViewHolder(
+                inflater.inflate(R.layout.item_blocked_call, parent, false)
+            )
+        }
+    }
+
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        when (val item = getItem(position)) {
+            is BlockedCallListItem.DateHeader -> (holder as HeaderViewHolder).bind(item)
+            is BlockedCallListItem.CallItem -> (holder as CallViewHolder).bind(item.call)
+        }
+    }
+
+    class HeaderViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        private val tvDateHeader: TextView = itemView.findViewById(R.id.tv_date_header)
+
+        fun bind(header: BlockedCallListItem.DateHeader) {
+            tvDateHeader.text = header.dateLabel
+        }
+    }
+
+    class CallViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val tvPhoneNumber: TextView = itemView.findViewById(R.id.tv_phone_number)
         private val tvTimestamp: TextView = itemView.findViewById(R.id.tv_timestamp)
         private val btnCopy: ImageButton = itemView.findViewById(R.id.btn_copy)
-        private val dateFormat = SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.getDefault())
+        private val timeFormat = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
 
         fun bind(blockedCall: BlockedCall) {
             tvPhoneNumber.text = blockedCall.phoneNumber
-            tvTimestamp.text = dateFormat.format(Date(blockedCall.timestamp))
+            tvTimestamp.text = timeFormat.format(Date(blockedCall.timestamp))
             btnCopy.setOnClickListener {
                 val clipboard = itemView.context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 clipboard.setPrimaryClip(ClipData.newPlainText("phone_number", blockedCall.phoneNumber))
@@ -46,12 +73,18 @@ class BlockedCallsAdapter : ListAdapter<BlockedCall, BlockedCallsAdapter.ViewHol
         }
     }
 
-    class DiffCallback : DiffUtil.ItemCallback<BlockedCall>() {
-        override fun areItemsTheSame(oldItem: BlockedCall, newItem: BlockedCall): Boolean {
-            return oldItem.id == newItem.id
+    class DiffCallback : DiffUtil.ItemCallback<BlockedCallListItem>() {
+        override fun areItemsTheSame(oldItem: BlockedCallListItem, newItem: BlockedCallListItem): Boolean {
+            return when {
+                oldItem is BlockedCallListItem.DateHeader && newItem is BlockedCallListItem.DateHeader ->
+                    oldItem.dateLabel == newItem.dateLabel
+                oldItem is BlockedCallListItem.CallItem && newItem is BlockedCallListItem.CallItem ->
+                    oldItem.call.id == newItem.call.id
+                else -> false
+            }
         }
 
-        override fun areContentsTheSame(oldItem: BlockedCall, newItem: BlockedCall): Boolean {
+        override fun areContentsTheSame(oldItem: BlockedCallListItem, newItem: BlockedCallListItem): Boolean {
             return oldItem == newItem
         }
     }
