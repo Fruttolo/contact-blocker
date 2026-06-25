@@ -74,7 +74,10 @@ class BlockedCallsAdapter : ListAdapter<BlockedCallListItem, RecyclerView.ViewHo
                 Toast.makeText(itemView.context, "Numero copiato", Toast.LENGTH_SHORT).show()
             }
             btnTruecaller.setOnClickListener {
-                val url = "https://www.truecaller.com/search/it/${Uri.encode(blockedCall.phoneNumber)}"
+                val number = blockedCall.phoneNumber.let {
+                    if (it.startsWith("+39")) it.substring(3) else it
+                }
+                val url = "https://www.truecaller.com/search/it/${Uri.encode(number)}"
                 itemView.context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
             }
         }
