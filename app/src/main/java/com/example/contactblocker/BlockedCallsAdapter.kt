@@ -3,6 +3,8 @@ package com.example.contactblocker
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -60,6 +62,7 @@ class BlockedCallsAdapter : ListAdapter<BlockedCallListItem, RecyclerView.ViewHo
         private val tvPhoneNumber: TextView = itemView.findViewById(R.id.tv_phone_number)
         private val tvTimestamp: TextView = itemView.findViewById(R.id.tv_timestamp)
         private val btnCopy: ImageButton = itemView.findViewById(R.id.btn_copy)
+        private val btnTruecaller: ImageButton = itemView.findViewById(R.id.btn_truecaller)
         private val timeFormat = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
 
         fun bind(blockedCall: BlockedCall) {
@@ -69,6 +72,10 @@ class BlockedCallsAdapter : ListAdapter<BlockedCallListItem, RecyclerView.ViewHo
                 val clipboard = itemView.context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 clipboard.setPrimaryClip(ClipData.newPlainText("phone_number", blockedCall.phoneNumber))
                 Toast.makeText(itemView.context, "Numero copiato", Toast.LENGTH_SHORT).show()
+            }
+            btnTruecaller.setOnClickListener {
+                val url = "https://www.truecaller.com/search/it/${Uri.encode(blockedCall.phoneNumber)}"
+                itemView.context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
             }
         }
     }

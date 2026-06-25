@@ -50,5 +50,15 @@
             android:contentDescription="Copia numero"
             android:padding="8dp"
             android:tint="?attr/colorPrimary" />
+
+        <ImageButton
+            android:id="@+id/btn_truecaller"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_search_web"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Cerca su Truecaller"
+            android:padding="8dp"
+            android:tint="?attr/colorPrimary" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
