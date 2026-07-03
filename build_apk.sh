@@ -11,7 +11,7 @@ echo "Building $BUILD_TYPE APK..."
 
 if [ "$BUILD_TYPE" = "release" ]; then
     ./gradlew assembleRelease
-    APK_SRC="app/build/outputs/apk/release/app-release-unsigned.apk"
+    APK_SRC="app/build/outputs/apk/release/app-release.apk"
 else
     ./gradlew assembleDebug
     APK_SRC="app/build/outputs/apk/debug/app-debug.apk"
