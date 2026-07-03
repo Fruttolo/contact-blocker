@@ -4,7 +4,7 @@ set -e
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 OUTPUT_DIR="$PROJECT_DIR/output"
 
-BUILD_TYPE="${1:-debug}"
+BUILD_TYPE="${1:-release}"
 
 cd "$PROJECT_DIR"
 
