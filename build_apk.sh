@@ -2,7 +2,6 @@
 set -e
 
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
-OUTPUT_DIR="$PROJECT_DIR/output"
 
 BUILD_TYPE="${1:-release}"
 
@@ -18,7 +17,7 @@ else
     APK_SRC="app/build/outputs/apk/debug/app-debug.apk"
 fi
 
-mkdir -p "$OUTPUT_DIR"
-cp "$APK_SRC" "$OUTPUT_DIR/"
+APK_DEST="$PROJECT_DIR/contact-blocker.apk"
+mv "$APK_SRC" "$APK_DEST"
 
-echo "APK: $OUTPUT_DIR/$(basename "$APK_SRC")"
+echo "APK: $APK_DEST"
