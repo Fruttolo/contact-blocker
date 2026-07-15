@@ -5,9 +5,12 @@ import android.telephony.PhoneNumberUtils
 
 /**
  * Stores the SMS blacklist as a set of strings in SharedPreferences.
- * Each entry is either a phone number or a contact name.
+ * Each entry is either a phone number or a name (a contact name, or an
+ * alphanumeric sender id such as a bank/company SMS sender, which arrives
+ * as the message address with no matching contact to resolve).
  * An incoming SMS is blocked if its number matches a number entry
- * (loose comparison) or its resolved contact name matches a name entry.
+ * (loose comparison), or its resolved contact name or raw address
+ * matches a name entry.
  */
 object BlacklistManager {
 
@@ -45,6 +48,9 @@ object BlacklistManager {
                 }
             } else {
                 if (!senderName.isNullOrEmpty() && senderName.equals(entry, ignoreCase = true)) {
+                    return true
+                }
+                if (!address.isNullOrEmpty() && address.equals(entry, ignoreCase = true)) {
                     return true
                 }
             }
